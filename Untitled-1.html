@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tooltip UI en Español</title>
+
+<style>
+  /*-------------- ESTILO GENERAL ----------------*/
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    margin-top: 120px;
+  }
+
+  .container {
+    border: 2px solid #000;
+    border-radius: 20px;
+    padding: 40px 60px;
+    width: 650px;
+  }
+
+  .top-text {
+    font-size: 20px;
+    margin-bottom: 40px;
+    line-height: 1.4;
+  }
+
+  /*-------------- NAV ----------------*/
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    font-size: 20px;
+  }
+
+  nav ul li {
+    position: relative; /* Para que el tooltip se posicione respecto al texto */
+    cursor: pointer;
+  }
+
+  /*-------------- TOOLTIP ----------------*/
+  .tooltip {
+    position: absolute;
+    top: -70px; 
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: #000;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+
+  /* Flechita */
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px;
+    border-style: solid;
+    border-color: #000 transparent transparent transparent;
+  }
+
+  /* Mostrar tooltip */
+  nav ul li:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p class="top-text">
+    Tooltip en CSS que aparece <br>
+    encima del elemento al pasar el cursor.
+  </p>
+
+  <nav>
+    <ul>
+      <li>
+        Inicio
+        <span class="tooltip">Aquí encontrarás la página principal</span>
+      </li>
+
+      <li>
+        Proyectos
+        <span class="tooltip">Aquí puedes ver todo lo que he creado</span>
+      </li>
+
+      <li>
+        Blog
+        <span class="tooltip">Aquí puedes leer mis publicaciones</span>
+      </li>
+    </ul>
+  </nav>
+
+</div>
+
+</body>
+</html>
